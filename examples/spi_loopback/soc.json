@@ -1,0 +1,5 @@
+{
+  "name": "spi_loopback",
+  "board": "kv260",
+  "boot": "sd"
+}

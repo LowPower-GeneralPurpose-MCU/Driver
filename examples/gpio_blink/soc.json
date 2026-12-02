@@ -1,0 +1,5 @@
+{
+  "name": "gpio_blink",
+  "board": "kv260",
+  "boot": "sd"
+}

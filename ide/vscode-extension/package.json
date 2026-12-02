@@ -1,0 +1,127 @@
+{
+  "name": "soc-ide",
+  "displayName": "RISC-V SoC IDE",
+  "description": "Create, edit, build, package, and flash firmware for the custom RISC-V SoC.",
+  "version": "0.2.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages", "Other"],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {"command": "soc.installToolchain", "title": "SoC: Install Toolchain", "icon": "$(cloud-download)"},
+      {"command": "soc.newProject", "title": "SoC: New Project", "icon": "$(new-folder)"},
+      {"command": "soc.newFile", "title": "SoC: New Source File", "icon": "$(new-file)"},
+      {"command": "soc.configure", "title": "SoC: Configure Project", "icon": "$(gear)"},
+      {"command": "soc.build", "title": "SoC: Build", "icon": "$(play)"},
+      {"command": "soc.rebuild", "title": "SoC: Rebuild", "icon": "$(debug-restart)"},
+      {"command": "soc.clean", "title": "SoC: Clean", "icon": "$(clear-all)"},
+      {"command": "soc.image", "title": "SoC: Generate Firmware Image", "icon": "$(package)"},
+      {"command": "soc.flash", "title": "SoC: Flash SD Card", "icon": "$(cloud-upload)"},
+      {"command": "soc.monitor", "title": "SoC: Open Serial Monitor", "icon": "$(terminal)"},
+      {"command": "soc.pins", "title": "SoC: Configure Pins", "icon": "$(circuit-board)"},
+      {"command": "soc.clock", "title": "SoC: Show Clock", "icon": "$(watch)"},
+      {"command": "soc.debug", "title": "SoC: Debug", "icon": "$(debug)"},
+      {"command": "soc.gettingStarted", "title": "SoC: Getting Started"}
+    ],
+    "keybindings": [
+      {"command": "soc.build", "key": "ctrl+alt+b", "mac": "cmd+alt+b"},
+      {"command": "soc.rebuild", "key": "ctrl+alt+r", "mac": "cmd+alt+r"}
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {"id": "soc", "title": "RISC-V SoC", "icon": "media/chip.svg"}
+      ]
+    },
+    "views": {
+      "soc": [
+        {"id": "soc.project", "name": "Project"}
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {"command": "soc.pins", "when": "view == soc.project", "group": "navigation@1"},
+        {"command": "soc.build", "when": "view == soc.project", "group": "navigation@2"},
+        {"command": "soc.rebuild", "when": "view == soc.project", "group": "navigation@2"},
+        {"command": "soc.clean", "when": "view == soc.project", "group": "navigation@3"},
+        {"command": "soc.newProject", "when": "view == soc.project", "group": "navigation@4"}
+      ],
+      "editor/title": [
+        {"command": "soc.build", "when": "resourceExtname =~ /\\.(c|cpp|h|hpp)$/", "group": "navigation"}
+      ]
+    },
+    "snippets": [
+      {"language": "c", "path": "./snippets/soc.code-snippets"},
+      {"language": "cpp", "path": "./snippets/soc.code-snippets"}
+    ],
+    "walkthroughs": [
+      {
+        "id": "soc.start",
+        "title": "Firmware for the RISC-V SoC",
+        "description": "Create a C or C++ project and build firmware.img without writing register code.",
+        "steps": [
+          {
+            "id": "toolchain",
+            "title": "Install the RISC-V toolchain",
+            "description": "Install Python 3.12+ first, then download the managed xPack GCC. No administrator rights or PATH changes are needed. An existing compiler can be selected in soc.toolchain.\n[Install toolchain](command:soc.installToolchain)",
+            "completionEvents": ["onCommand:soc.installToolchain"]
+          },
+          {
+            "id": "create",
+            "title": "Create a project",
+            "description": "Choose a board and a template. The project gets src/, inc/, and soc.json.\n[Create a project](command:soc.newProject)",
+            "completionEvents": ["onCommand:soc.newProject"]
+          },
+          {
+            "id": "build",
+            "title": "Build the image",
+            "description": "SoC: Build writes firmware.elf, firmware.bin, and firmware.img. Compiler errors open in Problems.\n[Build](command:soc.build)",
+            "completionEvents": ["onCommand:soc.build"]
+          },
+          {
+            "id": "monitor",
+            "title": "Open the serial monitor",
+            "description": "The console UART defaults to 115200.\n[Open serial monitor](command:soc.monitor)",
+            "completionEvents": ["onCommand:soc.monitor"]
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "RISC-V SoC",
+      "properties": {
+        "soc.toolchain": {
+          "type": "string",
+          "default": "",
+          "description": "Optional RISC-V gcc executable path or prefix. Empty uses the managed toolchain, SOC_CROSS_COMPILE, or automatic discovery."
+        },
+        "soc.python": {
+          "type": "string",
+          "default": "python",
+          "description": "Python used to run tools/soc-build.py and the other command-line tools."
+        },
+        "soc.serialPort": {
+          "type": "string",
+          "default": "",
+          "description": "UART port for the serial monitor, for example COM5."
+        },
+        "soc.baud": {
+          "type": "number",
+          "default": 115200,
+          "description": "UART baud rate. The firmware SDK also uses 115200."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}

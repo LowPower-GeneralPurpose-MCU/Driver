@@ -1,0 +1,41 @@
+{
+  "SoC application": {
+    "prefix": "soc-main",
+    "description": "Application entry. Hardware setup stays inside soc_init.",
+    "body": [
+      "#include \"soc.h\"",
+      "",
+      "int main(void)",
+      "{",
+      "    soc_init();",
+      "    $0",
+      "    for (;;) {",
+      "    }",
+      "}"
+    ]
+  },
+  "SoC UART write": {
+    "prefix": "soc-uart",
+    "description": "Write a line to the console UART",
+    "body": ["soc_uart_write(\"${1:Hello from RISC-V SoC!}\\r\\n\");"]
+  },
+  "SoC GPIO toggle": {
+    "prefix": "soc-toggle",
+    "description": "Toggle the board LED and wait",
+    "body": [
+      "soc_gpio_toggle(SOC_LED_PIN);",
+      "soc_delay_ms(${1:500});"
+    ]
+  },
+  "SoC SPI transfer": {
+    "prefix": "soc-spi",
+    "description": "Transfer one SPI byte with chip-select asserted",
+    "body": [
+      "uint8_t rx = 0;",
+      "soc_spi_init(${1:1000000});",
+      "soc_spi_cs(1);",
+      "soc_spi_transfer(${2:0xA5}, &rx);",
+      "soc_spi_cs(0);"
+    ]
+  }
+}

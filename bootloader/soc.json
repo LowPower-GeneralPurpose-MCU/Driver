@@ -1,0 +1,11 @@
+{
+  "name": "sdboot",
+  "board": "kv260",
+  "boot": "rom",
+  "sources": [
+    "src/boot_main.c",
+    "src/sd_spi.c",
+    "src/sd_cmd.c",
+    "src/image_check.c"
+  ]
+}

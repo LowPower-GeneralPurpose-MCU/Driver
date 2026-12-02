@@ -6,11 +6,19 @@ soc_firmware/xpack-riscv-none-elf-gcc-*/
 # ==============================
 # Build files
 # ==============================
+tests/build/
+__pycache__/
+*.py[cod]
+node_modules/
+ide/vscode-extension/out/
+*.vsix
 *.o
 *.elf
 *.bin
 *.hex
 *.map
+*.img
+*.dis
 
 # ==============================
 # Temporary / logs
